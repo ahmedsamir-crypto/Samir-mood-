@@ -19,11 +19,11 @@ jobs:
           gradle-version: '8.9'
 
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
 
       - name: Install Android SDK
-        run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract project
         run: unzip -q Samir-Mood-Smart-Loading-Source.zip
